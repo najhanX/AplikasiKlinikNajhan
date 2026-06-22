@@ -106,4 +106,11 @@ public class Pemeriksaan {
     public void setStatus(String status) {
         this.status = status;
     }
+
+    @Override
+    public String toString() {
+        String pasien = namaPasien == null ? "Pasien" : namaPasien;
+        String tgl = tanggal == null ? "-" : tanggal;
+        return "#" + idPemeriksaan + " - " + pasien + " - " + tgl;
+    }
 }

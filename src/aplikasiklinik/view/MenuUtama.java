@@ -20,17 +20,17 @@ public class MenuUtama extends JFrame {
     private DashboardPanel dashboardPanel;
     private PasienPanel pasienPanel;
     private DokterPanel dokterPanel;
+    private PemeriksaanPanel pemeriksaanPanel;
+    private ObatPanel obatPanel;
+    private ResepPanel resepPanel;
 
     private JButton btnDashboard;
     private JButton btnPasien;
     private JButton btnDokter;
-    private JButton btnLogout;
-    
-    private PemeriksaanPanel pemeriksaanPanel;
     private JButton btnPemeriksaan;
-    
-    private ObatPanel obatPanel;
     private JButton btnObat;
+    private JButton btnResep;
+    private JButton btnLogout;
 
     public MenuUtama() {
         initComponents();
@@ -73,17 +73,21 @@ public class MenuUtama extends JFrame {
         btnDokter = new JButton("Data Dokter");
         btnDokter.setBounds(25, 220, 180, 40);
         sidebar.add(btnDokter);
-        
+
         btnPemeriksaan = new JButton("Data Pemeriksaan");
         btnPemeriksaan.setBounds(25, 270, 180, 40);
         sidebar.add(btnPemeriksaan);
-        
+
         btnObat = new JButton("Data Obat");
         btnObat.setBounds(25, 320, 180, 40);
         sidebar.add(btnObat);
 
+        btnResep = new JButton("Resep Obat");
+        btnResep.setBounds(25, 370, 180, 40);
+        sidebar.add(btnResep);
+
         btnLogout = new JButton("Logout");
-        btnLogout.setBounds(25, 480, 180, 40);
+        btnLogout.setBounds(25, 520, 180, 40);
         sidebar.add(btnLogout);
 
         add(sidebar, BorderLayout.WEST);
@@ -111,12 +115,14 @@ public class MenuUtama extends JFrame {
         dokterPanel = new DokterPanel(this);
         pemeriksaanPanel = new PemeriksaanPanel(this);
         obatPanel = new ObatPanel(this);
+        resepPanel = new ResepPanel(this);
 
         contentPanel.add(dashboardPanel, "dashboard");
         contentPanel.add(pasienPanel, "pasien");
         contentPanel.add(dokterPanel, "dokter");
         contentPanel.add(pemeriksaanPanel, "pemeriksaan");
         contentPanel.add(obatPanel, "obat");
+        contentPanel.add(resepPanel, "resep");
 
         add(contentPanel, BorderLayout.CENTER);
 
@@ -125,6 +131,7 @@ public class MenuUtama extends JFrame {
         btnDokter.addActionListener(e -> showDokter());
         btnPemeriksaan.addActionListener(e -> showPemeriksaan());
         btnObat.addActionListener(e -> showObat());
+        btnResep.addActionListener(e -> showResep());
 
         btnLogout.addActionListener(e -> {
             new LoginForm().setVisible(true);
@@ -145,12 +152,16 @@ public class MenuUtama extends JFrame {
     public void showDokter() {
         cardLayout.show(contentPanel, "dokter");
     }
-    
+
     public void showPemeriksaan() {
         cardLayout.show(contentPanel, "pemeriksaan");
     }
-    
+
     public void showObat() {
         cardLayout.show(contentPanel, "obat");
+    }
+
+    public void showResep() {
+        cardLayout.show(contentPanel, "resep");
     }
 }

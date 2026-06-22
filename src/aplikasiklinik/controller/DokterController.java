@@ -68,11 +68,11 @@ public class DokterController {
         for (Dokter dokter : listDokter) {
             if (
                 String.valueOf(dokter.getIdDokter()).toLowerCase().contains(keyword)
-                || dokter.getKodeDokter().toLowerCase().contains(keyword)
-                || dokter.getNamaDokter().toLowerCase().contains(keyword)
-                || dokter.getSpesialis().toLowerCase().contains(keyword)
-                || dokter.getNoHp().toLowerCase().contains(keyword)
-                || dokter.getAlamat().toLowerCase().contains(keyword)
+                || aman(dokter.getKodeDokter().toLowerCase()).contains(keyword)
+                || aman(dokter.getNamaDokter().toLowerCase()).contains(keyword)
+                || aman(dokter.getSpesialis().toLowerCase()).contains(keyword)
+                || aman(dokter.getNoHp().toLowerCase()).contains(keyword)
+                || aman(dokter.getAlamat().toLowerCase()).contains(keyword)
             ) {
                 model.addRow(new Object[]{
                     dokter.getIdDokter(),
@@ -194,5 +194,9 @@ public class DokterController {
         view.getTxtNoHp().setText("");
         view.getTxtAlamat().setText("");
         view.getTableDokter().clearSelection();
+    }
+    
+    private String aman(String teks) {
+        return teks == null ? "" : teks.toLowerCase();
     }
 }

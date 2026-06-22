@@ -32,115 +32,96 @@ public class DashboardPanel extends JPanel {
         lblDesc.setBounds(30, 65, 500, 30);
         add(lblDesc);
 
-        JPanel cardPasien = new JPanel();
-        cardPasien.setLayout(null);
-        cardPasien.setBackground(Color.WHITE);
-        cardPasien.setBorder(BorderFactory.createLineBorder(new Color(220, 220, 220)));
-        cardPasien.setBounds(30, 125, 260, 160);
+        JPanel cardPasien = buatCard(
+                "Data Pasien",
+                "Kelola data pasien klinik seperti tambah, ubah, hapus, dan lihat data.",
+                "Buka Data Pasien",
+                30,
+                125
+        );
         add(cardPasien);
+        JButton btnPasien = (JButton) cardPasien.getComponent(2);
+        btnPasien.addActionListener(e -> menuUtama.showPasien());
 
-        JLabel lblPasienTitle = new JLabel("Data Pasien");
-        lblPasienTitle.setFont(new Font("Segoe UI", Font.BOLD, 18));
-        lblPasienTitle.setForeground(new Color(44, 62, 80));
-        lblPasienTitle.setBounds(20, 20, 200, 30);
-        cardPasien.add(lblPasienTitle);
-
-        JLabel lblPasienDesc = new JLabel("<html>Kelola data pasien klinik seperti tambah, ubah, hapus, dan lihat data.</html>");
-        lblPasienDesc.setFont(new Font("Segoe UI", Font.PLAIN, 13));
-        lblPasienDesc.setForeground(new Color(100, 100, 100));
-        lblPasienDesc.setBounds(20, 55, 220, 50);
-        cardPasien.add(lblPasienDesc);
-
-        JButton btnBukaPasien = new JButton("Buka Data Pasien");
-        btnBukaPasien.setBounds(20, 115, 170, 30);
-        cardPasien.add(btnBukaPasien);
-
-        btnBukaPasien.addActionListener(e -> {
-            menuUtama.showPasien();
-        });
-
-        JPanel cardDokter = new JPanel();
-        cardDokter.setLayout(null);
-        cardDokter.setBackground(Color.WHITE);
-        cardDokter.setBorder(BorderFactory.createLineBorder(new Color(220, 220, 220)));
-        cardDokter.setBounds(320, 125, 260, 160);
+        JPanel cardDokter = buatCard(
+                "Data Dokter",
+                "Kelola data dokter seperti kode dokter, nama dokter, spesialis, dan kontak.",
+                "Buka Data Dokter",
+                320,
+                125
+        );
         add(cardDokter);
+        JButton btnDokter = (JButton) cardDokter.getComponent(2);
+        btnDokter.addActionListener(e -> menuUtama.showDokter());
 
-        JLabel lblDokterTitle = new JLabel("Data Dokter");
-        lblDokterTitle.setFont(new Font("Segoe UI", Font.BOLD, 18));
-        lblDokterTitle.setForeground(new Color(44, 62, 80));
-        lblDokterTitle.setBounds(20, 20, 200, 30);
-        cardDokter.add(lblDokterTitle);
-
-        JLabel lblDokterDesc = new JLabel("<html>Kelola data dokter seperti kode dokter, nama dokter, spesialis, dan kontak.</html>");
-        lblDokterDesc.setFont(new Font("Segoe UI", Font.PLAIN, 13));
-        lblDokterDesc.setForeground(new Color(100, 100, 100));
-        lblDokterDesc.setBounds(20, 55, 220, 50);
-        cardDokter.add(lblDokterDesc);
-
-        JButton btnBukaDokter = new JButton("Buka Data Dokter");
-        btnBukaDokter.setBounds(20, 115, 170, 30);
-        cardDokter.add(btnBukaDokter);
-
-        btnBukaDokter.addActionListener(e -> {
-            menuUtama.showDokter();
-        });
-        
-        
-        JPanel cardPemeriksaan = new JPanel();
-        cardPemeriksaan.setLayout(null);
-        cardPemeriksaan.setBackground(Color.WHITE);
-        cardPemeriksaan.setBorder(BorderFactory.createLineBorder(new Color(220, 220, 220)));
-        cardPemeriksaan.setBounds(610, 125, 260, 160);
+        JPanel cardPemeriksaan = buatCard(
+                "Data Pemeriksaan",
+                "Kelola pemeriksaan pasien, keluhan, diagnosa, tindakan, biaya, dan status.",
+                "Buka Pemeriksaan",
+                610,
+                125
+        );
         add(cardPemeriksaan);
+        JButton btnPemeriksaan = (JButton) cardPemeriksaan.getComponent(2);
+        btnPemeriksaan.addActionListener(e -> menuUtama.showPemeriksaan());
 
-        JLabel lblPemeriksaanTitle = new JLabel("Data Pemeriksaan");
-        lblPemeriksaanTitle.setFont(new Font("Segoe UI", Font.BOLD, 18));
-        lblPemeriksaanTitle.setForeground(new Color(44, 62, 80));
-        lblPemeriksaanTitle.setBounds(20, 20, 220, 30);
-        cardPemeriksaan.add(lblPemeriksaanTitle);
-
-        JLabel lblPemeriksaanDesc = new JLabel("<html>Kelola pemeriksaan pasien, keluhan, diagnosa, tindakan, biaya, dan status.</html>");
-        lblPemeriksaanDesc.setFont(new Font("Segoe UI", Font.PLAIN, 13));
-        lblPemeriksaanDesc.setForeground(new Color(100, 100, 100));
-        lblPemeriksaanDesc.setBounds(20, 55, 220, 50);
-        cardPemeriksaan.add(lblPemeriksaanDesc);
-
-        JButton btnBukaPemeriksaan = new JButton("Buka Pemeriksaan");
-        btnBukaPemeriksaan.setBounds(20, 115, 170, 30);
-        cardPemeriksaan.add(btnBukaPemeriksaan);
-
-        btnBukaPemeriksaan.addActionListener(e -> {
-            menuUtama.showPemeriksaan();
-        });
-
-        JPanel cardObat = new JPanel();
-        cardObat.setLayout(null);
-        cardObat.setBackground(Color.WHITE);
-        cardObat.setBorder(BorderFactory.createLineBorder(new Color(220, 220, 220)));
-        cardObat.setBounds(30, 315, 260, 160);
+        JPanel cardObat = buatCard(
+                "Data Obat",
+                "Kelola data obat seperti kode obat, nama obat, jenis, stok, dan harga.",
+                "Buka Data Obat",
+                30,
+                315
+        );
         add(cardObat);
+        JButton btnObat = (JButton) cardObat.getComponent(2);
+        btnObat.addActionListener(e -> menuUtama.showObat());
 
-        JLabel lblObatTitle = new JLabel("Data Obat");
-        lblObatTitle.setFont(new Font("Segoe UI", Font.BOLD, 18));
-        lblObatTitle.setForeground(new Color(44, 62, 80));
-        lblObatTitle.setBounds(20, 20, 220, 30);
-        cardObat.add(lblObatTitle);
+        JPanel cardResep = buatCard(
+                "Resep Obat",
+                "Kelola resep obat berdasarkan pemeriksaan dan stok obat yang tersedia.",
+                "Buka Resep Obat",
+                320,
+                315
+        );
+        add(cardResep);
+        JButton btnResep = (JButton) cardResep.getComponent(2);
+        btnResep.addActionListener(e -> menuUtama.showResep());
 
-        JLabel lblObatDesc = new JLabel("<html>Kelola data obat seperti kode obat, nama obat, jenis, stok, dan harga.</html>");
-        lblObatDesc.setFont(new Font("Segoe UI", Font.PLAIN, 13));
-        lblObatDesc.setForeground(new Color(100, 100, 100));
-        lblObatDesc.setBounds(20, 55, 220, 50);
-        cardObat.add(lblObatDesc);
+        JPanel cardInfo = buatCard(
+                "Informasi Aplikasi",
+                "Aplikasi ini dibuat menggunakan Java Swing, MariaDB/MySQL, dan konsep MVC.",
+                "Info",
+                610,
+                315
+        );
+        add(cardInfo);
+        JButton btnInfo = (JButton) cardInfo.getComponent(2);
+        btnInfo.setEnabled(false);
+    }
 
-        JButton btnBukaObat = new JButton("Buka Data Obat");
-        btnBukaObat.setBounds(20, 115, 170, 30);
-        cardObat.add(btnBukaObat);
+    private JPanel buatCard(String judul, String deskripsi, String tombol, int x, int y) {
+        JPanel card = new JPanel();
+        card.setLayout(null);
+        card.setBackground(Color.WHITE);
+        card.setBorder(BorderFactory.createLineBorder(new Color(220, 220, 220)));
+        card.setBounds(x, y, 260, 160);
 
-        btnBukaObat.addActionListener(e -> {
-            menuUtama.showObat();
-        });
+        JLabel lblTitle = new JLabel(judul);
+        lblTitle.setFont(new Font("Segoe UI", Font.BOLD, 18));
+        lblTitle.setForeground(new Color(44, 62, 80));
+        lblTitle.setBounds(20, 20, 220, 30);
+        card.add(lblTitle);
 
-       
+        JLabel lblDesc = new JLabel("<html>" + deskripsi + "</html>");
+        lblDesc.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        lblDesc.setForeground(new Color(100, 100, 100));
+        lblDesc.setBounds(20, 55, 220, 50);
+        card.add(lblDesc);
+
+        JButton btn = new JButton(tombol);
+        btn.setBounds(20, 115, 170, 30);
+        card.add(btn);
+
+        return card;
     }
 }

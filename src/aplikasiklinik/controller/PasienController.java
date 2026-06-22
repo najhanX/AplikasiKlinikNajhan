@@ -68,11 +68,11 @@ public class PasienController {
         for (Pasien pasien : listPasien) {
             if (
                 String.valueOf(pasien.getIdPasien()).toLowerCase().contains(keyword)
-                || pasien.getNik().toLowerCase().contains(keyword)
-                || pasien.getNama().toLowerCase().contains(keyword)
-                || pasien.getJenisKelamin().toLowerCase().contains(keyword)
-                || pasien.getAlamat().toLowerCase().contains(keyword)
-                || pasien.getNoHp().toLowerCase().contains(keyword)
+                || aman(pasien.getNik().toLowerCase()).contains(keyword)
+                || aman(pasien.getNama().toLowerCase()).contains(keyword)
+                || aman(pasien.getJenisKelamin().toLowerCase()).contains(keyword)
+                || aman(pasien.getAlamat().toLowerCase()).contains(keyword)
+                || aman(pasien.getNoHp().toLowerCase()).contains(keyword)
             ) {
                 model.addRow(new Object[]{
                     pasien.getIdPasien(),
@@ -194,5 +194,11 @@ public class PasienController {
         view.getTxtAlamat().setText("");
         view.getTxtHp().setText("");
         view.getTablePasien().clearSelection();
+    }
+    
+    private String aman(String teks) {
+
+        return teks == null ? "" : teks.toLowerCase();
+
     }
 }

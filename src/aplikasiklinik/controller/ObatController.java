@@ -68,11 +68,11 @@ public class ObatController {
         for (Obat obat : listObat) {
             if (
                 String.valueOf(obat.getIdObat()).toLowerCase().contains(keyword)
-                || obat.getKodeObat().toLowerCase().contains(keyword)
-                || obat.getNamaObat().toLowerCase().contains(keyword)
-                || obat.getJenisObat().toLowerCase().contains(keyword)
-                || String.valueOf(obat.getStok()).toLowerCase().contains(keyword)
-                || String.valueOf(obat.getHarga()).toLowerCase().contains(keyword)
+                || aman(obat.getKodeObat().toLowerCase()).contains(keyword)
+                || aman(obat.getNamaObat().toLowerCase()).contains(keyword)
+                || aman(obat.getJenisObat().toLowerCase()).contains(keyword)
+                || aman(String.valueOf(obat.getStok()).toLowerCase()).contains(keyword)
+                || aman(String.valueOf(obat.getHarga()).toLowerCase()).contains(keyword)
             ) {
                 model.addRow(new Object[]{
                     obat.getIdObat(),
@@ -238,5 +238,9 @@ public class ObatController {
         view.getTxtStok().setText("");
         view.getTxtHarga().setText("");
         view.getTableObat().clearSelection();
+    }
+    
+    private String aman(String teks) {
+        return teks == null ? "" : teks.toLowerCase();
     }
 }

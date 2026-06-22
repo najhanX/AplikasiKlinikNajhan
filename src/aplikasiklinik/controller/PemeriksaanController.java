@@ -102,14 +102,14 @@ public class PemeriksaanController {
         for (Pemeriksaan pemeriksaan : semuaPemeriksaan) {
             if (
                 String.valueOf(pemeriksaan.getIdPemeriksaan()).toLowerCase().contains(keyword)
-                || pemeriksaan.getTanggal().toLowerCase().contains(keyword)
-                || pemeriksaan.getNamaPasien().toLowerCase().contains(keyword)
-                || pemeriksaan.getNamaDokter().toLowerCase().contains(keyword)
-                || pemeriksaan.getKeluhan().toLowerCase().contains(keyword)
-                || pemeriksaan.getDiagnosa().toLowerCase().contains(keyword)
-                || pemeriksaan.getTindakan().toLowerCase().contains(keyword)
-                || String.valueOf(pemeriksaan.getBiaya()).toLowerCase().contains(keyword)
-                || pemeriksaan.getStatus().toLowerCase().contains(keyword)
+                || aman(pemeriksaan.getTanggal().toLowerCase()).contains(keyword)
+                || aman(pemeriksaan.getNamaPasien().toLowerCase()).contains(keyword)
+                || aman(pemeriksaan.getNamaDokter().toLowerCase()).contains(keyword)
+                || aman(pemeriksaan.getKeluhan().toLowerCase()).contains(keyword)
+                || aman(pemeriksaan.getDiagnosa().toLowerCase()).contains(keyword)
+                || aman(pemeriksaan.getTindakan().toLowerCase()).contains(keyword)
+                || aman(String.valueOf(pemeriksaan.getBiaya()).toLowerCase()).contains(keyword)
+                || aman(pemeriksaan.getStatus().toLowerCase()).contains(keyword)
             ) {
                 listPemeriksaan.add(pemeriksaan);
 
@@ -370,5 +370,11 @@ public class PemeriksaanController {
         }
 
         view.getTablePemeriksaan().clearSelection();
+    }
+    
+    private String aman(String teks) {
+
+        return teks == null ? "" : teks.toLowerCase();
+
     }
 }
