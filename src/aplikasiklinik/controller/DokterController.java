@@ -6,6 +6,8 @@ import aplikasiklinik.view.DokterPanel;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 
 public class DokterController {
 
@@ -29,6 +31,20 @@ public class DokterController {
                 pilihDataTabel();
             }
         });
+        
+        this.view.getTxtCari().getDocument().addDocumentListener(new DocumentListener() {
+            public void insertUpdate(DocumentEvent e) {
+                tampilData();
+            }
+
+            public void removeUpdate(DocumentEvent e) {
+                tampilData();
+            }
+
+            public void changedUpdate(DocumentEvent e) {
+                tampilData();
+            }
+        });
     }
 
     private void tampilData() {
@@ -41,17 +57,32 @@ public class DokterController {
         model.addColumn("No HP");
         model.addColumn("Alamat");
 
+        String keyword = "";
+
+        if (view.getTxtCari() != null) {
+            keyword = view.getTxtCari().getText().toLowerCase();
+        }
+
         List<Dokter> listDokter = dokterDAO.getAllDokter();
 
         for (Dokter dokter : listDokter) {
-            model.addRow(new Object[]{
-                dokter.getIdDokter(),
-                dokter.getKodeDokter(),
-                dokter.getNamaDokter(),
-                dokter.getSpesialis(),
-                dokter.getNoHp(),
-                dokter.getAlamat()
-            });
+            if (
+                String.valueOf(dokter.getIdDokter()).toLowerCase().contains(keyword)
+                || dokter.getKodeDokter().toLowerCase().contains(keyword)
+                || dokter.getNamaDokter().toLowerCase().contains(keyword)
+                || dokter.getSpesialis().toLowerCase().contains(keyword)
+                || dokter.getNoHp().toLowerCase().contains(keyword)
+                || dokter.getAlamat().toLowerCase().contains(keyword)
+            ) {
+                model.addRow(new Object[]{
+                    dokter.getIdDokter(),
+                    dokter.getKodeDokter(),
+                    dokter.getNamaDokter(),
+                    dokter.getSpesialis(),
+                    dokter.getNoHp(),
+                    dokter.getAlamat()
+                });
+            }
         }
 
         view.getTableDokter().setModel(model);
