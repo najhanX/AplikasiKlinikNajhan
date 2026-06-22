@@ -28,6 +28,7 @@ public class ObatPanel extends JPanel {
     private JButton btnBersih;
     private JButton btnKembali;
 
+    private JTextField txtCari;
     private JTable tableObat;
 
     public ObatPanel(MenuUtama menuUtama) {
@@ -128,11 +129,19 @@ public class ObatPanel extends JPanel {
         btnKembali.setBounds(710, 125, 130, 30);
         formPanel.add(btnKembali);
 
+        JLabel lblCari = new JLabel("Cari");
+        lblCari.setBounds(30, 282, 50, 25);
+        add(lblCari);
+
+        txtCari = new JTextField();
+        txtCari.setBounds(80, 282, 350, 25);
+        add(txtCari);
+
         tableObat = new JTable();
         tableObat.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
 
         JScrollPane scrollPane = new JScrollPane(tableObat);
-        scrollPane.setBounds(30, 290, 900, 260);
+        scrollPane.setBounds(30, 320, 900, 230);
         add(scrollPane);
     }
 
@@ -186,5 +195,9 @@ public class ObatPanel extends JPanel {
 
     public JTable getTableObat() {
         return tableObat;
+    }
+    
+    public JTextField getTxtCari() {
+        return txtCari;
     }
 }

@@ -6,6 +6,8 @@ import aplikasiklinik.view.ObatPanel;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 
 public class ObatController {
 
@@ -29,6 +31,20 @@ public class ObatController {
                 pilihDataTabel();
             }
         });
+        
+        this.view.getTxtCari().getDocument().addDocumentListener(new DocumentListener() {
+            public void insertUpdate(DocumentEvent e) {
+                tampilData();
+            }
+
+            public void removeUpdate(DocumentEvent e) {
+                tampilData();
+            }
+
+            public void changedUpdate(DocumentEvent e) {
+                tampilData();
+            }
+        });
     }
 
     private void tampilData() {
@@ -41,17 +57,32 @@ public class ObatController {
         model.addColumn("Stok");
         model.addColumn("Harga");
 
+        String keyword = "";
+
+        if (view.getTxtCari() != null) {
+            keyword = view.getTxtCari().getText().toLowerCase();
+        }
+
         List<Obat> listObat = obatDAO.getAllObat();
 
         for (Obat obat : listObat) {
-            model.addRow(new Object[]{
-                obat.getIdObat(),
-                obat.getKodeObat(),
-                obat.getNamaObat(),
-                obat.getJenisObat(),
-                obat.getStok(),
-                obat.getHarga()
-            });
+            if (
+                String.valueOf(obat.getIdObat()).toLowerCase().contains(keyword)
+                || obat.getKodeObat().toLowerCase().contains(keyword)
+                || obat.getNamaObat().toLowerCase().contains(keyword)
+                || obat.getJenisObat().toLowerCase().contains(keyword)
+                || String.valueOf(obat.getStok()).toLowerCase().contains(keyword)
+                || String.valueOf(obat.getHarga()).toLowerCase().contains(keyword)
+            ) {
+                model.addRow(new Object[]{
+                    obat.getIdObat(),
+                    obat.getKodeObat(),
+                    obat.getNamaObat(),
+                    obat.getJenisObat(),
+                    obat.getStok(),
+                    obat.getHarga()
+                });
+            }
         }
 
         view.getTableObat().setModel(model);
