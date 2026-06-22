@@ -10,6 +10,16 @@ Aplikasi Klinik adalah aplikasi desktop sederhana berbasis **Java Swing** yang d
 
 ---
 
+## Contoh Tampilan
+
+### Dashboard
+
+![Dashboard](assets/screenshots/dashboard.png)
+
+### Data Pasien
+
+![Data Pasien](assets/screenshots/data_pasien.png)
+
 ## Teknologi yang Digunakan
 
 - Java
