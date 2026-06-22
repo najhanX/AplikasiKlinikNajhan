@@ -100,8 +100,8 @@ AplikasiKlinik
 │           └── LaporanPemeriksaanPanel.java
 │
 ├── database
-│   ├── schema.sql
-│   └── data_dummy.sql
+│   ├── db_klinik_231011403288 DATA.sql
+│   └── db_klinik_231011403288 SCHEMA.sql
 │
 └── README.md
 ```
