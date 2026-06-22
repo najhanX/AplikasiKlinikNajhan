@@ -6,6 +6,8 @@ import aplikasiklinik.view.PasienPanel;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 
 public class PasienController {
 
@@ -29,6 +31,20 @@ public class PasienController {
                 pilihDataTabel();
             }
         });
+        
+        this.view.getTxtCari().getDocument().addDocumentListener(new DocumentListener() {
+            public void insertUpdate(DocumentEvent e) {
+                tampilData();
+            }
+
+            public void removeUpdate(DocumentEvent e) {
+                tampilData();
+            }
+
+            public void changedUpdate(DocumentEvent e) {
+                tampilData();
+            }
+        });
     }
 
     private void tampilData() {
@@ -41,17 +57,32 @@ public class PasienController {
         model.addColumn("Alamat");
         model.addColumn("No HP");
 
+        String keyword = "";
+
+        if (view.getTxtCari() != null) {
+            keyword = view.getTxtCari().getText().toLowerCase();
+        }
+
         List<Pasien> listPasien = pasienDAO.getAllPasien();
 
         for (Pasien pasien : listPasien) {
-            model.addRow(new Object[]{
-                pasien.getIdPasien(),
-                pasien.getNik(),
-                pasien.getNama(),
-                pasien.getJenisKelamin(),
-                pasien.getAlamat(),
-                pasien.getNoHp()
-            });
+            if (
+                String.valueOf(pasien.getIdPasien()).toLowerCase().contains(keyword)
+                || pasien.getNik().toLowerCase().contains(keyword)
+                || pasien.getNama().toLowerCase().contains(keyword)
+                || pasien.getJenisKelamin().toLowerCase().contains(keyword)
+                || pasien.getAlamat().toLowerCase().contains(keyword)
+                || pasien.getNoHp().toLowerCase().contains(keyword)
+            ) {
+                model.addRow(new Object[]{
+                    pasien.getIdPasien(),
+                    pasien.getNik(),
+                    pasien.getNama(),
+                    pasien.getJenisKelamin(),
+                    pasien.getAlamat(),
+                    pasien.getNoHp()
+                });
+            }
         }
 
         view.getTablePasien().setModel(model);

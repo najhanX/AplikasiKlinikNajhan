@@ -22,13 +22,14 @@ public class PasienPanel extends JPanel {
     private JComboBox<String> cmbJenisKelamin;
     private JTextField txtAlamat;
     private JTextField txtHp;
-
+    
     private JButton btnSimpan;
     private JButton btnUbah;
     private JButton btnHapus;
     private JButton btnBersih;
     private JButton btnKembali;
 
+    private JTextField txtCari;
     private JTable tablePasien;
 
     public PasienPanel(MenuUtama menuUtama) {
@@ -131,11 +132,19 @@ public class PasienPanel extends JPanel {
         btnKembali.setBounds(710, 125, 130, 30);
         formPanel.add(btnKembali);
 
+        JLabel lblCari = new JLabel("Cari");
+        lblCari.setBounds(30, 282, 50, 25);
+        add(lblCari);
+
+        txtCari = new JTextField();
+        txtCari.setBounds(80, 282, 350, 25);
+        add(txtCari);
+
         tablePasien = new JTable();
         tablePasien.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
 
         JScrollPane scrollPane = new JScrollPane(tablePasien);
-        scrollPane.setBounds(30, 290, 900, 260);
+        scrollPane.setBounds(30, 320, 900, 230);
         add(scrollPane);
     }
 
@@ -189,5 +198,9 @@ public class PasienPanel extends JPanel {
 
     public JTable getTablePasien() {
         return tablePasien;
+    }
+    
+    public JTextField getTxtCari() {
+        return txtCari;
     }
 }
