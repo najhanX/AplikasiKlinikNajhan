@@ -4,9 +4,9 @@ Aplikasi Klinik adalah aplikasi desktop sederhana berbasis **Java Swing** yang d
 
 ## Identitas
 
-**Nama:** Muhammad Najhan Tsaani
-**NIM:** 231011403288
-**Kelas:** 06TPLE013
+- **Nama:** Muhammad Najhan Tsaani
+- **NIM:** 231011403288
+- **Kelas:** 06TPLE013
 
 ---
 
