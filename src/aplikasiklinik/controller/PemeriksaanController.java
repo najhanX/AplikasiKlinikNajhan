@@ -11,6 +11,8 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 
 public class PemeriksaanController {
 
@@ -41,6 +43,20 @@ public class PemeriksaanController {
         this.view.getTablePemeriksaan().addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 pilihDataTabel();
+            }
+        });
+        
+        this.view.getTxtCari().getDocument().addDocumentListener(new DocumentListener() {
+            public void insertUpdate(DocumentEvent e) {
+                tampilData();
+            }
+
+            public void removeUpdate(DocumentEvent e) {
+                tampilData();
+            }
+
+            public void changedUpdate(DocumentEvent e) {
+                tampilData();
             }
         });
     }
@@ -74,20 +90,41 @@ public class PemeriksaanController {
         model.addColumn("Biaya");
         model.addColumn("Status");
 
-        listPemeriksaan = pemeriksaanDAO.getAllPemeriksaan();
+        String keyword = "";
 
-        for (Pemeriksaan pemeriksaan : listPemeriksaan) {
-            model.addRow(new Object[]{
-                pemeriksaan.getIdPemeriksaan(),
-                pemeriksaan.getTanggal(),
-                pemeriksaan.getNamaPasien(),
-                pemeriksaan.getNamaDokter(),
-                pemeriksaan.getKeluhan(),
-                pemeriksaan.getDiagnosa(),
-                pemeriksaan.getTindakan(),
-                pemeriksaan.getBiaya(),
-                pemeriksaan.getStatus()
-            });
+        if (view.getTxtCari() != null) {
+            keyword = view.getTxtCari().getText().toLowerCase();
+        }
+
+        List<Pemeriksaan> semuaPemeriksaan = pemeriksaanDAO.getAllPemeriksaan();
+        listPemeriksaan = new ArrayList<>();
+
+        for (Pemeriksaan pemeriksaan : semuaPemeriksaan) {
+            if (
+                String.valueOf(pemeriksaan.getIdPemeriksaan()).toLowerCase().contains(keyword)
+                || pemeriksaan.getTanggal().toLowerCase().contains(keyword)
+                || pemeriksaan.getNamaPasien().toLowerCase().contains(keyword)
+                || pemeriksaan.getNamaDokter().toLowerCase().contains(keyword)
+                || pemeriksaan.getKeluhan().toLowerCase().contains(keyword)
+                || pemeriksaan.getDiagnosa().toLowerCase().contains(keyword)
+                || pemeriksaan.getTindakan().toLowerCase().contains(keyword)
+                || String.valueOf(pemeriksaan.getBiaya()).toLowerCase().contains(keyword)
+                || pemeriksaan.getStatus().toLowerCase().contains(keyword)
+            ) {
+                listPemeriksaan.add(pemeriksaan);
+
+                model.addRow(new Object[]{
+                    pemeriksaan.getIdPemeriksaan(),
+                    pemeriksaan.getTanggal(),
+                    pemeriksaan.getNamaPasien(),
+                    pemeriksaan.getNamaDokter(),
+                    pemeriksaan.getKeluhan(),
+                    pemeriksaan.getDiagnosa(),
+                    pemeriksaan.getTindakan(),
+                    pemeriksaan.getBiaya(),
+                    pemeriksaan.getStatus()
+                });
+            }
         }
 
         view.getTablePemeriksaan().setModel(model);

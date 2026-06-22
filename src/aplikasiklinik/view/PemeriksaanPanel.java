@@ -35,6 +35,7 @@ public class PemeriksaanPanel extends JPanel {
     private JButton btnUbahStatus;
     private JButton btnKembali;
 
+    private JTextField txtCari;
     private JTable tablePemeriksaan;
 
     public PemeriksaanPanel(MenuUtama menuUtama) {
@@ -174,11 +175,19 @@ public class PemeriksaanPanel extends JPanel {
         btnKembali.setBounds(660, 165, 210, 30);
         formPanel.add(btnKembali);
 
+        JLabel lblCari = new JLabel("Cari");
+        lblCari.setBounds(30, 312, 50, 25);
+        add(lblCari);
+
+        txtCari = new JTextField();
+        txtCari.setBounds(80, 312, 350, 25);
+        add(txtCari);
+
         tablePemeriksaan = new JTable();
         tablePemeriksaan.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
 
         JScrollPane scrollPane = new JScrollPane(tablePemeriksaan);
-        scrollPane.setBounds(30, 325, 900, 225);
+        scrollPane.setBounds(30, 345, 900, 205);
         add(scrollPane);
     }
 
@@ -248,5 +257,9 @@ public class PemeriksaanPanel extends JPanel {
 
     public JTable getTablePemeriksaan() {
         return tablePemeriksaan;
+    }
+    
+    public JTextField getTxtCari() {
+        return txtCari;
     }
 }
