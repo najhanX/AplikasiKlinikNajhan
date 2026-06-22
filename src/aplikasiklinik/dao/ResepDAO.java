@@ -125,6 +125,12 @@ public class ResepDAO {
                 return false;
             }
 
+            String sqlUpdateBiaya = "UPDATE pemeriksaan SET biaya = biaya + ? WHERE id_pemeriksaan = ?";
+            PreparedStatement pstBiaya = conn.prepareStatement(sqlUpdateBiaya);
+            pstBiaya.setDouble(1, resep.getSubtotal());
+            pstBiaya.setInt(2, resep.getIdPemeriksaan());
+            pstBiaya.executeUpdate();
+
             String sqlUpdateStatus = "UPDATE pemeriksaan SET status = 'Selesai' WHERE id_pemeriksaan = ?";
             PreparedStatement pstStatus = conn.prepareStatement(sqlUpdateStatus);
             pstStatus.setInt(1, resep.getIdPemeriksaan());
@@ -168,8 +174,9 @@ public class ResepDAO {
             int idObat = 0;
             int jumlah = 0;
             int idPemeriksaan = 0;
+            double subtotal = 0;
 
-            String sqlGet = "SELECT id_obat, jumlah, id_pemeriksaan FROM resep_obat WHERE id_resep = ?";
+            String sqlGet = "SELECT id_obat, jumlah, id_pemeriksaan, subtotal FROM resep_obat WHERE id_resep = ?";
             PreparedStatement pstGet = conn.prepareStatement(sqlGet);
             pstGet.setInt(1, idResep);
             ResultSet rs = pstGet.executeQuery();
@@ -178,6 +185,7 @@ public class ResepDAO {
                 idObat = rs.getInt("id_obat");
                 jumlah = rs.getInt("jumlah");
                 idPemeriksaan = rs.getInt("id_pemeriksaan");
+                subtotal = rs.getDouble("subtotal");
             } else {
                 conn.rollback();
                 return false;
@@ -193,6 +201,12 @@ public class ResepDAO {
             pstStok.setInt(1, jumlah);
             pstStok.setInt(2, idObat);
             pstStok.executeUpdate();
+
+            String sqlKurangiBiaya = "UPDATE pemeriksaan SET biaya = biaya - ? WHERE id_pemeriksaan = ?";
+            PreparedStatement pstBiaya = conn.prepareStatement(sqlKurangiBiaya);
+            pstBiaya.setDouble(1, subtotal);
+            pstBiaya.setInt(2, idPemeriksaan);
+            pstBiaya.executeUpdate();
 
             String sqlStatus = "UPDATE pemeriksaan SET status = 'Menunggu Obat' WHERE id_pemeriksaan = ?";
             PreparedStatement pstStatus = conn.prepareStatement(sqlStatus);

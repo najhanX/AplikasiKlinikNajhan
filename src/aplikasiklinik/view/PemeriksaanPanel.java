@@ -15,6 +15,7 @@ import javax.swing.JTable;
 import javax.swing.JTextField;
 
 public class PemeriksaanPanel extends JPanel {
+    private PemeriksaanController controller;
 
     private MenuUtama menuUtama;
 
@@ -27,6 +28,7 @@ public class PemeriksaanPanel extends JPanel {
     private JTextField txtTindakan;
     private JTextField txtBiaya;
     private JComboBox<String> cmbStatus;
+    
 
     private JButton btnSimpan;
     private JButton btnUbah;
@@ -41,7 +43,7 @@ public class PemeriksaanPanel extends JPanel {
     public PemeriksaanPanel(MenuUtama menuUtama) {
         this.menuUtama = menuUtama;
         initComponents();
-        new PemeriksaanController(this);
+        controller = new PemeriksaanController(this);
     }
 
     private void initComponents() {
@@ -193,6 +195,12 @@ public class PemeriksaanPanel extends JPanel {
 
     public void kembaliKeDashboard() {
         menuUtama.showDashboard();
+    }
+
+    public void refreshData() {
+        if (controller != null) {
+            controller.refreshData();
+        }
     }
 
     public JTextField getTxtId() {

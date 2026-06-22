@@ -87,16 +87,16 @@ public class DashboardPanel extends JPanel {
         JButton btnResep = (JButton) cardResep.getComponent(2);
         btnResep.addActionListener(e -> menuUtama.showResep());
 
-        JPanel cardInfo = buatCard(
-                "Informasi Aplikasi",
-                "Aplikasi ini dibuat menggunakan Java Swing, MariaDB/MySQL, dan konsep MVC.",
-                "Info",
+        JPanel cardLaporan = buatCard(
+                "Laporan",
+                "Lihat dan cetak laporan pemeriksaan pasien berdasarkan tanggal dan status.",
+                "Buka Laporan",
                 610,
                 315
         );
-        add(cardInfo);
-        JButton btnInfo = (JButton) cardInfo.getComponent(2);
-        btnInfo.setEnabled(false);
+        add(cardLaporan);
+        JButton btnLaporan = (JButton) cardLaporan.getComponent(2);
+        btnLaporan.addActionListener(e -> menuUtama.showLaporan());
     }
 
     private JPanel buatCard(String judul, String deskripsi, String tombol, int x, int y) {

@@ -61,6 +61,12 @@ public class PemeriksaanController {
         });
     }
 
+    public void refreshData() {
+        loadComboPasien();
+        loadComboDokter();
+        tampilData();
+    }
+
     private void loadComboPasien() {
         view.getCmbPasien().removeAllItems();
 
@@ -93,7 +99,7 @@ public class PemeriksaanController {
         String keyword = "";
 
         if (view.getTxtCari() != null) {
-            keyword = view.getTxtCari().getText().toLowerCase();
+            keyword = aman(view.getTxtCari().getText());
         }
 
         List<Pemeriksaan> semuaPemeriksaan = pemeriksaanDAO.getAllPemeriksaan();
@@ -101,15 +107,15 @@ public class PemeriksaanController {
 
         for (Pemeriksaan pemeriksaan : semuaPemeriksaan) {
             if (
-                String.valueOf(pemeriksaan.getIdPemeriksaan()).toLowerCase().contains(keyword)
-                || aman(pemeriksaan.getTanggal().toLowerCase()).contains(keyword)
-                || aman(pemeriksaan.getNamaPasien().toLowerCase()).contains(keyword)
-                || aman(pemeriksaan.getNamaDokter().toLowerCase()).contains(keyword)
-                || aman(pemeriksaan.getKeluhan().toLowerCase()).contains(keyword)
-                || aman(pemeriksaan.getDiagnosa().toLowerCase()).contains(keyword)
-                || aman(pemeriksaan.getTindakan().toLowerCase()).contains(keyword)
-                || aman(String.valueOf(pemeriksaan.getBiaya()).toLowerCase()).contains(keyword)
-                || aman(pemeriksaan.getStatus().toLowerCase()).contains(keyword)
+                String.valueOf(pemeriksaan.getIdPemeriksaan()).contains(keyword)
+                || aman(pemeriksaan.getTanggal()).contains(keyword)
+                || aman(pemeriksaan.getNamaPasien()).contains(keyword)
+                || aman(pemeriksaan.getNamaDokter()).contains(keyword)
+                || aman(pemeriksaan.getKeluhan()).contains(keyword)
+                || aman(pemeriksaan.getDiagnosa()).contains(keyword)
+                || aman(pemeriksaan.getTindakan()).contains(keyword)
+                || String.valueOf(pemeriksaan.getBiaya()).contains(keyword)
+                || aman(pemeriksaan.getStatus()).contains(keyword)
             ) {
                 listPemeriksaan.add(pemeriksaan);
 

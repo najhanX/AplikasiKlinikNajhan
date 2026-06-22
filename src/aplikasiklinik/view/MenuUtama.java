@@ -23,6 +23,7 @@ public class MenuUtama extends JFrame {
     private PemeriksaanPanel pemeriksaanPanel;
     private ObatPanel obatPanel;
     private ResepPanel resepPanel;
+    private LaporanPemeriksaanPanel laporanPemeriksaanPanel;
 
     private JButton btnDashboard;
     private JButton btnPasien;
@@ -30,6 +31,7 @@ public class MenuUtama extends JFrame {
     private JButton btnPemeriksaan;
     private JButton btnObat;
     private JButton btnResep;
+    private JButton btnLaporan;
     private JButton btnLogout;
 
     public MenuUtama() {
@@ -86,6 +88,10 @@ public class MenuUtama extends JFrame {
         btnResep.setBounds(25, 370, 180, 40);
         sidebar.add(btnResep);
 
+        btnLaporan = new JButton("Laporan");
+        btnLaporan.setBounds(25, 420, 180, 40);
+        sidebar.add(btnLaporan);
+
         btnLogout = new JButton("Logout");
         btnLogout.setBounds(25, 520, 180, 40);
         sidebar.add(btnLogout);
@@ -116,6 +122,7 @@ public class MenuUtama extends JFrame {
         pemeriksaanPanel = new PemeriksaanPanel(this);
         obatPanel = new ObatPanel(this);
         resepPanel = new ResepPanel(this);
+        laporanPemeriksaanPanel = new LaporanPemeriksaanPanel(this);
 
         contentPanel.add(dashboardPanel, "dashboard");
         contentPanel.add(pasienPanel, "pasien");
@@ -123,6 +130,7 @@ public class MenuUtama extends JFrame {
         contentPanel.add(pemeriksaanPanel, "pemeriksaan");
         contentPanel.add(obatPanel, "obat");
         contentPanel.add(resepPanel, "resep");
+        contentPanel.add(laporanPemeriksaanPanel, "laporan");
 
         add(contentPanel, BorderLayout.CENTER);
 
@@ -132,6 +140,7 @@ public class MenuUtama extends JFrame {
         btnPemeriksaan.addActionListener(e -> showPemeriksaan());
         btnObat.addActionListener(e -> showObat());
         btnResep.addActionListener(e -> showResep());
+        btnLaporan.addActionListener(e -> showLaporan());
 
         btnLogout.addActionListener(e -> {
             new LoginForm().setVisible(true);
@@ -154,6 +163,7 @@ public class MenuUtama extends JFrame {
     }
 
     public void showPemeriksaan() {
+        pemeriksaanPanel.refreshData();
         cardLayout.show(contentPanel, "pemeriksaan");
     }
 
@@ -162,6 +172,12 @@ public class MenuUtama extends JFrame {
     }
 
     public void showResep() {
+        resepPanel.refreshData();
         cardLayout.show(contentPanel, "resep");
+    }
+
+    public void showLaporan() {
+        laporanPemeriksaanPanel.refreshData();
+        cardLayout.show(contentPanel, "laporan");
     }
 }

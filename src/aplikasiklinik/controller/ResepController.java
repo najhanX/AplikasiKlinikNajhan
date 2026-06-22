@@ -33,6 +33,10 @@ public class ResepController {
 
         this.view.getBtnSimpan().addActionListener(e -> simpanData());
         this.view.getBtnHitung().addActionListener(e -> hitungSubtotal());
+        this.view.getBtnRefresh().addActionListener(e -> {
+            refreshData();
+            JOptionPane.showMessageDialog(view, "Data resep berhasil diperbarui.");
+        });
         this.view.getBtnHapus().addActionListener(e -> hapusData());
         this.view.getBtnBersih().addActionListener(e -> bersihkanForm());
         this.view.getBtnKembali().addActionListener(e -> view.kembaliKeDashboard());
@@ -72,6 +76,13 @@ public class ResepController {
                 pilihDataTabel();
             }
         });
+    }
+
+    public void refreshData() {
+        loadComboPemeriksaan();
+        loadComboObat();
+        tampilData();
+        hitungSubtotal();
     }
 
     private void loadComboPemeriksaan() {

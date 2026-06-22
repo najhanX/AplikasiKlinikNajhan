@@ -17,6 +17,7 @@ import javax.swing.JTextField;
 public class ResepPanel extends JPanel {
 
     private MenuUtama menuUtama;
+    private ResepController controller;
 
     private JTextField txtId;
     private JComboBox<Pemeriksaan> cmbPemeriksaan;
@@ -28,6 +29,7 @@ public class ResepPanel extends JPanel {
 
     private JButton btnSimpan;
     private JButton btnHitung;
+    private JButton btnRefresh;
     private JButton btnHapus;
     private JButton btnBersih;
     private JButton btnKembali;
@@ -38,7 +40,7 @@ public class ResepPanel extends JPanel {
     public ResepPanel(MenuUtama menuUtama) {
         this.menuUtama = menuUtama;
         initComponents();
-        new ResepController(this);
+        controller = new ResepController(this);
     }
 
     private void initComponents() {
@@ -127,6 +129,10 @@ public class ResepPanel extends JPanel {
         btnHitung.setBounds(380, 125, 100, 30);
         formPanel.add(btnHitung);
 
+        btnRefresh = new JButton("Refresh");
+        btnRefresh.setBounds(500, 125, 100, 30);
+        formPanel.add(btnRefresh);
+
         btnSimpan = new JButton("Simpan");
         btnSimpan.setBounds(740, 20, 120, 30);
         formPanel.add(btnSimpan);
@@ -146,7 +152,7 @@ public class ResepPanel extends JPanel {
         JLabel lblInfo = new JLabel("Catatan: pemeriksaan yang tampil hanya yang statusnya Menunggu Obat.");
         lblInfo.setFont(new Font("Segoe UI", Font.PLAIN, 12));
         lblInfo.setForeground(Color.GRAY);
-        lblInfo.setBounds(20, 170, 600, 25);
+        lblInfo.setBounds(20, 170, 650, 25);
         formPanel.add(lblInfo);
 
         JLabel lblCari = new JLabel("Cari");
@@ -163,6 +169,12 @@ public class ResepPanel extends JPanel {
         JScrollPane scrollPane = new JScrollPane(tableResep);
         scrollPane.setBounds(30, 350, 900, 200);
         add(scrollPane);
+    }
+
+    public void refreshData() {
+        if (controller != null) {
+            controller.refreshData();
+        }
     }
 
     public void kembaliKeDashboard() {
@@ -203,6 +215,10 @@ public class ResepPanel extends JPanel {
 
     public JButton getBtnHitung() {
         return btnHitung;
+    }
+
+    public JButton getBtnRefresh() {
+        return btnRefresh;
     }
 
     public JButton getBtnHapus() {
