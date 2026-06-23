@@ -21,6 +21,7 @@ SET time_zone = "+00:00";
 --
 -- Database: `db_klinik_231011403288`
 --
+CREATE DATABASE IF NOT EXISTS db_klinik_231011403288 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -124,10 +125,10 @@ CREATE TABLE IF NOT EXISTS `users` (
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Truncate table before insert `users`
+-- CLEANING table before insert `users`
 --
 
-TRUNCATE TABLE `users`;
+DELETE FROM `users`;
 --
 -- Dumping data for table `users`
 --

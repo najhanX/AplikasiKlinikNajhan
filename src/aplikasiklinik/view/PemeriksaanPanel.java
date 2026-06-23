@@ -270,4 +270,5 @@ public class PemeriksaanPanel extends JPanel {
     public JTextField getTxtCari() {
         return txtCari;
     }
+    
 }

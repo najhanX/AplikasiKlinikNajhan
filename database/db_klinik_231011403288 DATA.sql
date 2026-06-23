@@ -22,11 +22,13 @@ SET time_zone = "+00:00";
 -- Database: `db_klinik_231011403288`
 --
 
+CREATE DATABASE IF NOT EXISTS db_klinik_231011403288 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+
 --
--- Truncate table before insert `dokter`
+-- DELETE FROM before insert `dokter`
 --
 
-TRUNCATE TABLE `dokter`;
+DELETE FROM `dokter`;
 --
 -- Dumping data for table `dokter`
 --
@@ -37,10 +39,10 @@ INSERT INTO `dokter` (`id_dokter`, `kode_dokter`, `nama_dokter`, `spesialis`, `n
 (3, 'DK003', 'dr. Budi Santoso', 'Dokter Anak', '082111111003', 'Pandeglang');
 
 --
--- Truncate table before insert `obat`
+-- DELETE FROM before insert `obat`
 --
 
-TRUNCATE TABLE `obat`;
+DELETE FROM `obat`;
 --
 -- Dumping data for table `obat`
 --
@@ -58,10 +60,10 @@ INSERT INTO `obat` (`id_obat`, `kode_obat`, `nama_obat`, `jenis_obat`, `stok`, `
 (10, 'OB010', 'Oralit', 'Sachet', 100, 2500.00);
 
 --
--- Truncate table before insert `pasien`
+-- DELETE FROM before insert `pasien`
 --
 
-TRUNCATE TABLE `pasien`;
+DELETE FROM `pasien`;
 --
 -- Dumping data for table `pasien`
 --
@@ -79,10 +81,10 @@ INSERT INTO `pasien` (`id_pasien`, `nik`, `nama`, `jenis_kelamin`, `alamat`, `no
 (10, '3604092906090010', 'Rani Amelia', 'Perempuan', 'Pamarayan, Serang', '081234567010');
 
 --
--- Truncate table before insert `pemeriksaan`
+-- DELETE FROM before insert `pemeriksaan`
 --
 
-TRUNCATE TABLE `pemeriksaan`;
+DELETE FROM `pemeriksaan`;
 --
 -- Dumping data for table `pemeriksaan`
 --
@@ -96,10 +98,10 @@ INSERT INTO `pemeriksaan` (`id_pemeriksaan`, `tanggal`, `id_pasien`, `id_dokter`
 (7, '2026-06-23', 1, 1, 'Panas Tinggi, kepala pusing Muter Muter', 'Demam dan vertigo', 'Pemeriksaan', 21000.00, 'Selesai');
 
 --
--- Truncate table before insert `resep_obat`
+-- DELETE FROM before insert `resep_obat`
 --
 
-TRUNCATE TABLE `resep_obat`;
+DELETE FROM `resep_obat`;
 --
 -- Dumping data for table `resep_obat`
 --
@@ -111,10 +113,10 @@ INSERT INTO `resep_obat` (`id_resep`, `id_pemeriksaan`, `id_obat`, `jumlah`, `at
 (4, 7, 3, 3, '3x1 setelah makan', 21000.00, '2026-06-22 17:11:08');
 
 --
--- Truncate table before insert `users`
+-- DELETE FROM before insert `users`
 --
 
-TRUNCATE TABLE `users`;
+DELETE FROM `users`;
 --
 -- Dumping data for table `users`
 --
