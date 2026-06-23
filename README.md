@@ -192,7 +192,7 @@ db_klinik_231011403288
 Import file SQL schema yang ada di folder:
 
 ```text
-database/schema.sql
+database/db_klinik_231011403288 SCHEMA.sql
 ```
 
 File ini berisi struktur tabel seperti:
@@ -211,7 +211,7 @@ File ini berisi struktur tabel seperti:
 Setelah schema berhasil diimport, lanjut import file:
 
 ```text
-database/data_dummy.sql
+database/db_klinik_231011403288 DATA.sql
 ```
 
 File ini berisi data contoh untuk:
